@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types.native;
 
 /// <summary>
 /// Converts text to a Ansi buffer for passing to native code

@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types.native;
 
 /// <summary>
 /// Converts text to a UTF8 buffer for passing to native code

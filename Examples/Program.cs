@@ -6,6 +6,7 @@ using Examples.Text;
 using Examples.Models;
 using Examples.Shaders;
 using Examples.Audio;
+using KDev.Raylib.types;
 
 namespace Examples;
 

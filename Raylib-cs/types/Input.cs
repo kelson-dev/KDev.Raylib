@@ -2,7 +2,7 @@ using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// Keyboard keys (US keyboard layout)<br/>

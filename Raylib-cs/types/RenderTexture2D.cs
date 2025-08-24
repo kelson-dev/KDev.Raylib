@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// RenderTexture2D type, for texture rendering

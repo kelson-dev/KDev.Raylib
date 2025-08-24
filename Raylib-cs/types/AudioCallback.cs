@@ -1,6 +1,6 @@
 using System;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// Audio stream processor.

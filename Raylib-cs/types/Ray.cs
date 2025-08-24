@@ -1,7 +1,8 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
+using KDev.Raylib.types.native;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// Ray, ray for raycasting

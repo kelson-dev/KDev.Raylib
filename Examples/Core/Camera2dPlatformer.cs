@@ -13,8 +13,9 @@
 
 using System;
 using System.Numerics;
-using static Raylib_cs.Raylib;
-using static Raylib_cs.Raymath;
+using KDev.Raylib.types;
+using static KDev.Raylib.types.Raylib;
+using static KDev.Raylib.interop.Raymath;
 
 namespace Examples.Core;
 

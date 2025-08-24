@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// Color type, RGBA (32bit)
@@ -42,7 +42,7 @@ public partial struct Color
     public static readonly Color Blank = new Color(0, 0, 0, 0);
     public static readonly Color Magenta = new Color(255, 0, 255, 255);
     public static readonly Color RayWhite = new Color(245, 245, 245, 255);
-    
+
     public static bool TryGetByName(string name, out Color color)
     {
         color = name switch
@@ -76,7 +76,7 @@ public partial struct Color
             _ => new Color(254, 254, 254, 255)
         };
         return (color.R != 254 && color.G != 254 && color.B != 254 && color.A != 255);
-    } 
+    }
 
     /// <summary>
     /// Constructor with transparency

@@ -16,8 +16,9 @@
 ********************************************************************************************/
 
 using System.Numerics;
+using KDev.Raylib.types;
 using Raylib_cs;
-using static Raylib_cs.Raylib;
+using static KDev.Raylib.types.Raylib;
 
 namespace Examples.Core;
 

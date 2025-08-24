@@ -2,7 +2,7 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Security;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.interop;
 
 // NOTE: Helper types to be used instead of array return types for *ToFloat functions
 public unsafe struct Float3

@@ -26,9 +26,10 @@
 ********************************************************************************************/
 
 using System.Numerics;
-using static Raylib_cs.Raylib;
-using static Raylib_cs.Raymath;
+using static KDev.Raylib.types.Raylib;
+using static KDev.Raylib.interop.Raymath;
 using Examples.Shared;
+using KDev.Raylib.types;
 
 namespace Examples.Shaders;
 

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>Automation event</summary>
 [StructLayout(LayoutKind.Sequential)]

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 public static unsafe partial class Rlgl
 {
@@ -9,7 +9,7 @@ public static unsafe partial class Rlgl
     {
         fixed (Matrix4x4* p = mat)
         {
-            SetUniformMatrices(locIndex, p, mat.Length);
+            interop.Rlgl.SetUniformMatrices(locIndex, p, mat.Length);
         }
     }
 }

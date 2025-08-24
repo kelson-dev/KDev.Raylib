@@ -1,5 +1,6 @@
-using static Raylib_cs.Raylib;
+using static KDev.Raylib.types.Raylib;
 using System.Numerics;
+using KDev.Raylib.types;
 
 namespace Examples.Shared;
 

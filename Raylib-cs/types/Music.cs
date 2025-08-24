@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
+using KDev.Raylib.types.native;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 /// <summary>
 /// Music stream type (audio file streaming from memory)<br/>

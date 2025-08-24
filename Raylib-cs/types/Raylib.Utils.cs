@@ -1,8 +1,9 @@
 using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using KDev.Raylib.types.native;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.types;
 
 public static unsafe partial class Raylib
 {
@@ -10,47 +11,47 @@ public static unsafe partial class Raylib
     public static void InitWindow(int width, int height, string title)
     {
         using var str1 = title.ToUtf8Buffer();
-        InitWindow(width, height, str1.AsPointer());
+        interop.Raylib.InitWindow(width, height, str1.AsPointer());
     }
 
     /// <summary>Set title for window (only PLATFORM_DESKTOP)</summary>
     public static void SetWindowTitle(string title)
     {
         using var str1 = title.ToUtf8Buffer();
-        SetWindowTitle(str1.AsPointer());
+        interop.Raylib.SetWindowTitle(str1.AsPointer());
     }
 
     /// <summary>Get the human-readable, UTF-8 encoded name of the specified monitor</summary>
     public static string GetMonitorName_(int monitor)
     {
-        return Utf8StringUtils.GetUTF8String(GetMonitorName(monitor));
+        return Utf8StringUtils.GetUTF8String(interop.Raylib.GetMonitorName(monitor));
     }
 
     /// <summary>Get clipboard text content</summary>
     public static string GetClipboardText_()
     {
-        return Utf8StringUtils.GetUTF8String(GetClipboardText());
+        return Utf8StringUtils.GetUTF8String(interop.Raylib.GetClipboardText());
     }
 
     /// <summary>Set clipboard text content</summary>
     public static void SetClipboardText(string text)
     {
         using var str1 = text.ToUtf8Buffer();
-        SetClipboardText(str1.AsPointer());
+        interop.Raylib.SetClipboardText(str1.AsPointer());
     }
 
     /// <summary>Open URL with default system browser (if available)</summary>
     public static void OpenURL(string url)
     {
         using var str1 = url.ToUtf8Buffer();
-        OpenURL(str1.AsPointer());
+        interop.Raylib.OpenURL(str1.AsPointer());
     }
 
     /// <summary>Set internal gamepad mappings (SDL_GameControllerDB)</summary>
     public static int SetGamepadMappings(string mappings)
     {
         using var str1 = mappings.ToUtf8Buffer();
-        return SetGamepadMappings(str1.AsPointer());
+        return interop.Raylib.SetGamepadMappings(str1.AsPointer());
     }
 
     /// <summary>Load shader from files and bind default locations</summary>
@@ -58,7 +59,7 @@ public static unsafe partial class Raylib
     {
         using var str1 = vsFileName.ToAnsiBuffer();
         using var str2 = fsFileName.ToAnsiBuffer();
-        return LoadShader(str1.AsPointer(), str2.AsPointer());
+        return interop.Raylib.LoadShader(str1.AsPointer(), str2.AsPointer());
     }
 
     /// <summary>Load shader from code string and bind default locations</summary>
@@ -66,28 +67,28 @@ public static unsafe partial class Raylib
     {
         using var str1 = vsCode.ToUtf8Buffer();
         using var str2 = fsCode.ToUtf8Buffer();
-        return LoadShaderFromMemory(str1.AsPointer(), str2.AsPointer());
+        return interop.Raylib.LoadShaderFromMemory(str1.AsPointer(), str2.AsPointer());
     }
 
     /// <summary>Get shader uniform location</summary>
     public static int GetShaderLocation(Shader shader, string uniformName)
     {
         using var str1 = uniformName.ToUtf8Buffer();
-        return GetShaderLocation(shader, str1.AsPointer());
+        return interop.Raylib.GetShaderLocation(shader, str1.AsPointer());
     }
 
     /// <summary>Get shader attribute location</summary>
     public static int GetShaderLocationAttrib(Shader shader, string attribName)
     {
         using var str1 = attribName.ToUtf8Buffer();
-        return GetShaderLocationAttrib(shader, str1.AsPointer());
+        return interop.Raylib.GetShaderLocationAttrib(shader, str1.AsPointer());
     }
 
     /// <summary>Takes a screenshot of current screen (saved a .png)</summary>
     public static void TakeScreenshot(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        TakeScreenshot(str1.AsPointer());
+        interop.Raylib.TakeScreenshot(str1.AsPointer());
     }
 
     /// <summary>Check file extension</summary>
@@ -95,28 +96,28 @@ public static unsafe partial class Raylib
     {
         using var str1 = fileName.ToAnsiBuffer();
         using var str2 = ext.ToAnsiBuffer();
-        return IsFileExtension(str1.AsPointer(), str2.AsPointer());
+        return interop.Raylib.IsFileExtension(str1.AsPointer(), str2.AsPointer());
     }
 
     /// <summary>Get file modification time (last write time)</summary>
     public static long GetFileModTime(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return GetFileModTime(str1.AsPointer());
+        return interop.Raylib.GetFileModTime(str1.AsPointer());
     }
 
     /// <summary>Load image from file into CPU memory (RAM)</summary>
     public static Image LoadImage(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadImage(str1.AsPointer());
+        return interop.Raylib.LoadImage(str1.AsPointer());
     }
 
     /// <summary>Load image from RAW file data</summary>
     public static Image LoadImageRaw(string fileName, int width, int height, PixelFormat format, int headerSize)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadImageRaw(str1.AsPointer(), width, height, format, headerSize);
+        return interop.Raylib.LoadImageRaw(str1.AsPointer(), width, height, format, headerSize);
     }
 
     /// <summary>Load image sequence from file (frames appended to image.data)</summary>
@@ -125,7 +126,7 @@ public static unsafe partial class Raylib
         using var str1 = fileName.ToAnsiBuffer();
         fixed (int* p = &frames)
         {
-            return LoadImageAnim(str1.AsPointer(), p);
+            return interop.Raylib.LoadImageAnim(str1.AsPointer(), p);
         }
     }
 
@@ -137,7 +138,7 @@ public static unsafe partial class Raylib
         using var fileTypeNative = fileType.ToAnsiBuffer();
         fixed (byte* fileDataNative = fileData)
         {
-            Image image = LoadImageFromMemory(fileTypeNative.AsPointer(), fileDataNative, fileData.Length);
+            Image image = interop.Raylib.LoadImageFromMemory(fileTypeNative.AsPointer(), fileDataNative, fileData.Length);
             return image;
         }
     }
@@ -146,21 +147,21 @@ public static unsafe partial class Raylib
     public static CBool ExportImage(Image image, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportImage(image, str1.AsPointer());
+        return interop.Raylib.ExportImage(image, str1.AsPointer());
     }
 
     /// <summary>Export image as code file defining an array of bytes</summary>
     public static CBool ExportImageAsCode(Image image, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportImageAsCode(image, str1.AsPointer());
+        return interop.Raylib.ExportImageAsCode(image, str1.AsPointer());
     }
 
     /// <summary>Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR)</summary>
     public static void TraceLog(TraceLogLevel logLevel, string text)
     {
         using var str1 = text.ToUtf8Buffer();
-        TraceLog(logLevel, str1.AsPointer());
+        interop.Raylib.TraceLog(logLevel, str1.AsPointer());
     }
 
     /// <summary>Set shader uniform value vector</summary>
@@ -186,7 +187,7 @@ public static unsafe partial class Raylib
     {
         fixed (T* valuePtr = values)
         {
-            SetShaderValueV(shader, locIndex, valuePtr, uniformType, count);
+            interop.Raylib.SetShaderValueV(shader, locIndex, valuePtr, uniformType, count);
         }
     }
 
@@ -194,7 +195,7 @@ public static unsafe partial class Raylib
     public static void SetShaderValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType)
     where T : unmanaged
     {
-        SetShaderValue(shader, locIndex, &value, uniformType);
+        interop.Raylib.SetShaderValue(shader, locIndex, &value, uniformType);
     }
 
     /// <summary>Set shader uniform value</summary>
@@ -218,14 +219,14 @@ public static unsafe partial class Raylib
     {
         fixed (T* valuePtr = values)
         {
-            SetShaderValue(shader, locIndex, valuePtr, uniformType);
+            interop.Raylib.SetShaderValue(shader, locIndex, valuePtr, uniformType);
         }
     }
 
     /// <summary>C++ style memory allocator</summary>
     public static T* New<T>(uint count) where T : unmanaged
     {
-        return (T*)MemAlloc(count * (uint)sizeof(T));
+        return (T*)interop.Raylib.MemAlloc(count * (uint)sizeof(T));
     }
 
     /// <summary>Load file data as byte array (read)</summary>
@@ -234,21 +235,21 @@ public static unsafe partial class Raylib
         using var str1 = fileName.ToAnsiBuffer();
         fixed (int* p = &bytesRead)
         {
-            return LoadFileData(str1.AsPointer(), p);
+            return interop.Raylib.LoadFileData(str1.AsPointer(), p);
         }
     }
 
     /// <summary>Get dropped files names (memory should be freed)</summary>
     public static string[] GetDroppedFiles()
     {
-        var filePathList = LoadDroppedFiles();
+        var filePathList = interop.Raylib.LoadDroppedFiles();
         var files = new string[filePathList.Count];
 
         for (var i = 0; i < filePathList.Count; i++)
         {
             files[i] = Marshal.PtrToStringUTF8((IntPtr)filePathList.Paths[i]);
         }
-        UnloadDroppedFiles(filePathList);
+        interop.Raylib.UnloadDroppedFiles(filePathList);
 
         return files;
     }
@@ -256,7 +257,7 @@ public static unsafe partial class Raylib
     /// <summary>Get gamepad internal name id</summary>
     public static string GetGamepadName_(int gamepad)
     {
-        return Utf8StringUtils.GetUTF8String(GetGamepadName(gamepad));
+        return Utf8StringUtils.GetUTF8String(interop.Raylib.GetGamepadName(gamepad));
     }
 
     /// <summary>Update camera position for selected mode</summary>
@@ -264,7 +265,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            UpdateCamera(c, mode);
+            interop.Raylib.UpdateCamera(c, mode);
         }
     }
 
@@ -273,7 +274,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            UpdateCameraPro(c, movement, rotation, zoom);
+            interop.Raylib.UpdateCameraPro(c, movement, rotation, zoom);
         }
     }
 
@@ -282,7 +283,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            return GetCameraForward(c);
+            return interop.Raylib.GetCameraForward(c);
         }
     }
 
@@ -294,7 +295,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            return GetCameraUp(c);
+            return interop.Raylib.GetCameraUp(c);
         }
     }
 
@@ -303,7 +304,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            return GetCameraRight(c);
+            return interop.Raylib.GetCameraRight(c);
         }
     }
 
@@ -312,7 +313,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraMoveForward(c, distance, moveInWorldPlane);
+            interop.Raylib.CameraMoveForward(c, distance, moveInWorldPlane);
         }
     }
 
@@ -321,7 +322,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraMoveUp(c, distance);
+            interop.Raylib.CameraMoveUp(c, distance);
         }
     }
 
@@ -330,7 +331,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraMoveRight(c, distance, moveInWorldPlane);
+            interop.Raylib.CameraMoveRight(c, distance, moveInWorldPlane);
         }
     }
 
@@ -339,7 +340,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraMoveToTarget(c, delta);
+            interop.Raylib.CameraMoveToTarget(c, delta);
         }
     }
 
@@ -351,7 +352,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraYaw(c, angle, rotateAroundTarget);
+            interop.Raylib.CameraYaw(c, angle, rotateAroundTarget);
         }
     }
 
@@ -367,7 +368,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraPitch(c, angle, lockView, rotateAroundTarget, rotateUp);
+            interop.Raylib.CameraPitch(c, angle, lockView, rotateAroundTarget, rotateUp);
         }
     }
 
@@ -376,7 +377,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            CameraRoll(c, angle);
+            interop.Raylib.CameraRoll(c, angle);
         }
     }
 
@@ -385,7 +386,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            return GetCameraViewMatrix(c);
+            return interop.Raylib.GetCameraViewMatrix(c);
         }
     }
 
@@ -394,7 +395,7 @@ public static unsafe partial class Raylib
     {
         fixed (Camera3D* c = &camera)
         {
-            return GetCameraProjectionMatrix(c, aspect);
+            return interop.Raylib.GetCameraProjectionMatrix(c, aspect);
         }
     }
 
@@ -411,7 +412,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = &collisionPoint)
         {
-            return CheckCollisionLines(startPos1, endPos1, startPos2, endPos2, p);
+            return interop.Raylib.CheckCollisionLines(startPos1, endPos1, startPos2, endPos2, p);
         }
     }
 
@@ -419,7 +420,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            return CheckCollisionPointPoly(point, p, points.Length);
+            return interop.Raylib.CheckCollisionPointPoly(point, p, points.Length);
         }
     }
 
@@ -427,21 +428,21 @@ public static unsafe partial class Raylib
     public static Image GenImageText(int width, int height, string text)
     {
         using var str1 = text.ToUtf8Buffer();
-        return GenImageText(width, height, str1.AsPointer());
+        return interop.Raylib.GenImageText(width, height, str1.AsPointer());
     }
 
     /// <summary>Create an image from text (default font)</summary>
     public static Image ImageText(string text, int fontSize, Color color)
     {
         using var str1 = text.ToUtf8Buffer();
-        return ImageText(str1.AsPointer(), fontSize, color);
+        return interop.Raylib.ImageText(str1.AsPointer(), fontSize, color);
     }
 
     /// <summary>Create an image from text (custom sprite font)</summary>
     public static Image ImageTextEx(Font font, string text, float fontSize, float spacing, Color tint)
     {
         using var str1 = text.ToUtf8Buffer();
-        return ImageTextEx(font, str1.AsPointer(), fontSize, spacing, tint);
+        return interop.Raylib.ImageTextEx(font, str1.AsPointer(), fontSize, spacing, tint);
     }
 
     /// <summary>Convert image to POT (power-of-two)</summary>
@@ -449,7 +450,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageToPOT(p, fill);
+            interop.Raylib.ImageToPOT(p, fill);
         }
     }
 
@@ -458,7 +459,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageFormat(p, newFormat);
+            interop.Raylib.ImageFormat(p, newFormat);
         }
     }
 
@@ -467,7 +468,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageAlphaMask(p, alphaMask);
+            interop.Raylib.ImageAlphaMask(p, alphaMask);
         }
     }
 
@@ -476,7 +477,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageAlphaClear(p, color, threshold);
+            interop.Raylib.ImageAlphaClear(p, color, threshold);
         }
     }
 
@@ -485,7 +486,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageAlphaCrop(p, threshold);
+            interop.Raylib.ImageAlphaCrop(p, threshold);
         }
     }
 
@@ -494,7 +495,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageAlphaPremultiply(p);
+            interop.Raylib.ImageAlphaPremultiply(p);
         }
     }
 
@@ -503,7 +504,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageBlurGaussian(p, blurSize);
+            interop.Raylib.ImageBlurGaussian(p, blurSize);
         }
     }
 
@@ -514,7 +515,7 @@ public static unsafe partial class Raylib
         {
             fixed (float* kernelPtr = kernel)
             {
-                ImageKernelConvolution(imagePtr, kernelPtr, kernel.Length);
+                interop.Raylib.ImageKernelConvolution(imagePtr, kernelPtr, kernel.Length);
             }
         }
     }
@@ -524,7 +525,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageCrop(p, crop);
+            interop.Raylib.ImageCrop(p, crop);
         }
     }
 
@@ -533,7 +534,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageResize(p, newWidth, newHeight);
+            interop.Raylib.ImageResize(p, newWidth, newHeight);
         }
     }
 
@@ -542,7 +543,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageResizeNN(p, newWidth, newHeight);
+            interop.Raylib.ImageResizeNN(p, newWidth, newHeight);
         }
     }
 
@@ -558,7 +559,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageResizeCanvas(p, newWidth, newHeight, offsetX, offsetY, color);
+            interop.Raylib.ImageResizeCanvas(p, newWidth, newHeight, offsetX, offsetY, color);
         }
     }
 
@@ -567,7 +568,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageMipmaps(p);
+            interop.Raylib.ImageMipmaps(p);
         }
     }
 
@@ -576,7 +577,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageDither(p, rBpp, gBpp, bBpp, aBpp);
+            interop.Raylib.ImageDither(p, rBpp, gBpp, bBpp, aBpp);
         }
     }
 
@@ -585,7 +586,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageFlipVertical(p);
+            interop.Raylib.ImageFlipVertical(p);
         }
     }
 
@@ -594,7 +595,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageFlipHorizontal(p);
+            interop.Raylib.ImageFlipHorizontal(p);
         }
     }
 
@@ -603,7 +604,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageRotate(p, degrees);
+            interop.Raylib.ImageRotate(p, degrees);
         }
     }
 
@@ -612,7 +613,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageRotateCW(p);
+            interop.Raylib.ImageRotateCW(p);
         }
     }
 
@@ -621,7 +622,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageRotateCCW(p);
+            interop.Raylib.ImageRotateCCW(p);
         }
     }
 
@@ -630,7 +631,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorTint(p, color);
+            interop.Raylib.ImageColorTint(p, color);
         }
     }
 
@@ -639,7 +640,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorInvert(p);
+            interop.Raylib.ImageColorInvert(p);
         }
     }
 
@@ -648,7 +649,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorGrayscale(p);
+            interop.Raylib.ImageColorGrayscale(p);
         }
     }
 
@@ -657,7 +658,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorContrast(p, contrast);
+            interop.Raylib.ImageColorContrast(p, contrast);
         }
     }
 
@@ -666,7 +667,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorBrightness(p, brightness);
+            interop.Raylib.ImageColorBrightness(p, brightness);
         }
     }
 
@@ -675,7 +676,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &image)
         {
-            ImageColorReplace(p, color, replace);
+            interop.Raylib.ImageColorReplace(p, color, replace);
         }
     }
 
@@ -684,7 +685,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageClearBackground(p, color);
+            interop.Raylib.ImageClearBackground(p, color);
         }
     }
 
@@ -693,7 +694,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawPixel(p, posX, posY, color);
+            interop.Raylib.ImageDrawPixel(p, posX, posY, color);
         }
     }
 
@@ -702,7 +703,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawPixelV(p, position, color);
+            interop.Raylib.ImageDrawPixelV(p, position, color);
         }
     }
 
@@ -718,7 +719,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawLine(p, startPosX, startPosY, endPosX, endPosY, color);
+            interop.Raylib.ImageDrawLine(p, startPosX, startPosY, endPosX, endPosY, color);
         }
     }
 
@@ -727,7 +728,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawLineV(p, start, end, color);
+            interop.Raylib.ImageDrawLineV(p, start, end, color);
         }
     }
 
@@ -736,7 +737,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawLineEx(p, start, end, thick, color);
+            interop.Raylib.ImageDrawLineEx(p, start, end, thick, color);
         }
     }
 
@@ -745,7 +746,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawCircle(p, centerX, centerY, radius, color);
+            interop.Raylib.ImageDrawCircle(p, centerX, centerY, radius, color);
         }
     }
 
@@ -754,7 +755,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawCircleV(p, center, radius, color);
+            interop.Raylib.ImageDrawCircleV(p, center, radius, color);
         }
     }
 
@@ -763,7 +764,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawRectangle(p, posX, posY, width, height, color);
+            interop.Raylib.ImageDrawRectangle(p, posX, posY, width, height, color);
         }
     }
 
@@ -772,7 +773,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawRectangleV(p, position, size, color);
+            interop.Raylib.ImageDrawRectangleV(p, position, size, color);
         }
     }
 
@@ -781,7 +782,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawRectangleRec(p, rec, color);
+            interop.Raylib.ImageDrawRectangleRec(p, rec, color);
         }
     }
 
@@ -790,7 +791,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawRectangleLines(p, rec, thick, color);
+            interop.Raylib.ImageDrawRectangleLines(p, rec, thick, color);
         }
     }
 
@@ -799,7 +800,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawTriangle(p, v1, v2, v3, color);
+            interop.Raylib.ImageDrawTriangle(p, v1, v2, v3, color);
         }
     }
 
@@ -808,7 +809,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawTriangleEx(p, v1, v2, v3, c1, c2, c3);
+            interop.Raylib.ImageDrawTriangleEx(p, v1, v2, v3, c1, c2, c3);
         }
     }
 
@@ -817,7 +818,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawTriangleLines(p, v1, v2, v3, color);
+            interop.Raylib.ImageDrawTriangleLines(p, v1, v2, v3, color);
         }
     }
 
@@ -828,7 +829,7 @@ public static unsafe partial class Raylib
         {
             fixed (Vector2* vec2Ptr = points)
             {
-                ImageDrawTriangleFan(imagePtr, vec2Ptr, points.Length, color);
+                interop.Raylib.ImageDrawTriangleFan(imagePtr, vec2Ptr, points.Length, color);
             }
         }
     }
@@ -840,7 +841,7 @@ public static unsafe partial class Raylib
         {
             fixed (Vector2* vec2Ptr = points)
             {
-                ImageDrawTriangleStrip(imagePtr, vec2Ptr, points.Length, color);
+                interop.Raylib.ImageDrawTriangleStrip(imagePtr, vec2Ptr, points.Length, color);
             }
         }
     }
@@ -850,7 +851,7 @@ public static unsafe partial class Raylib
     {
         fixed (Image* p = &dst)
         {
-            ImageDraw(p, src, srcRec, dstRec, tint);
+            interop.Raylib.ImageDraw(p, src, srcRec, dstRec, tint);
         }
     }
 
@@ -860,7 +861,7 @@ public static unsafe partial class Raylib
         using var str1 = text.ToUtf8Buffer();
         fixed (Image* p = &dst)
         {
-            ImageDrawText(p, str1.AsPointer(), x, y, fontSize, color);
+            interop.Raylib.ImageDrawText(p, str1.AsPointer(), x, y, fontSize, color);
         }
     }
 
@@ -878,7 +879,7 @@ public static unsafe partial class Raylib
         using var str1 = text.ToUtf8Buffer();
         fixed (Image* p = &dst)
         {
-            ImageDrawTextEx(p, font, str1.AsPointer(), position, fontSize, spacing, color);
+            interop.Raylib.ImageDrawTextEx(p, font, str1.AsPointer(), position, fontSize, spacing, color);
         }
     }
 
@@ -886,7 +887,7 @@ public static unsafe partial class Raylib
     public static Texture2D LoadTexture(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadTexture(str1.AsPointer());
+        return interop.Raylib.LoadTexture(str1.AsPointer());
     }
 
     /// <summary>Update GPU texture with new data</summary>
@@ -900,7 +901,7 @@ public static unsafe partial class Raylib
     {
         fixed (void* pixelPtr = pixels)
         {
-            UpdateTexture(texture, pixelPtr);
+            interop.Raylib.UpdateTexture(texture, pixelPtr);
         }
     }
 
@@ -915,7 +916,7 @@ public static unsafe partial class Raylib
     {
         fixed (void* pixelPtr = pixels)
         {
-            UpdateTextureRec(texture, rec, pixelPtr);
+            interop.Raylib.UpdateTextureRec(texture, rec, pixelPtr);
         }
     }
 
@@ -924,7 +925,7 @@ public static unsafe partial class Raylib
     {
         fixed (Texture2D* p = &texture)
         {
-            GenTextureMipmaps(p);
+            interop.Raylib.GenTextureMipmaps(p);
         }
     }
 
@@ -932,7 +933,7 @@ public static unsafe partial class Raylib
     public static Font LoadFont(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadFont(str1.AsPointer());
+        return interop.Raylib.LoadFont(str1.AsPointer());
     }
 
     /// <summary>
@@ -944,7 +945,7 @@ public static unsafe partial class Raylib
         using var str1 = fileName.ToAnsiBuffer();
         fixed (int* p = codepoints)
         {
-            return LoadFontEx(str1.AsPointer(), fontSize, p, codepointCount);
+            return interop.Raylib.LoadFontEx(str1.AsPointer(), fontSize, p, codepointCount);
         }
     }
 
@@ -964,7 +965,7 @@ public static unsafe partial class Raylib
         {
             fixed (int* fontCharsNative = codepoints)
             {
-                Font font = LoadFontFromMemory(
+                Font font = interop.Raylib.LoadFontFromMemory(
                     fileTypeNative.AsPointer(),
                     fileDataNative,
                     fileData.Length,
@@ -983,7 +984,7 @@ public static unsafe partial class Raylib
     {
         fixed (Mesh* p = &mesh)
         {
-            UploadMesh(p, dynamic);
+            interop.Raylib.UploadMesh(p, dynamic);
         }
     }
 
@@ -992,7 +993,7 @@ public static unsafe partial class Raylib
     {
         fixed (void* dataPtr = data)
         {
-            UpdateMeshBuffer(mesh, index, dataPtr, data.Length * sizeof(T), offset);
+            interop.Raylib.UpdateMeshBuffer(mesh, index, dataPtr, data.Length * sizeof(T), offset);
         }
     }
 
@@ -1001,7 +1002,7 @@ public static unsafe partial class Raylib
     {
         fixed (Material* p = &material)
         {
-            SetMaterialTexture(p, mapType, texture);
+            interop.Raylib.SetMaterialTexture(p, mapType, texture);
         }
     }
 
@@ -1010,7 +1011,7 @@ public static unsafe partial class Raylib
     {
         fixed (Model* p = &model)
         {
-            SetModelMeshMaterial(p, meshId, materialId);
+            interop.Raylib.SetModelMeshMaterial(p, meshId, materialId);
         }
     }
 
@@ -1020,7 +1021,7 @@ public static unsafe partial class Raylib
         using var str1 = fileName.ToAnsiBuffer();
         fixed (int* p = &animCount)
         {
-            return LoadModelAnimations(str1.AsPointer(), p);
+            return interop.Raylib.LoadModelAnimations(str1.AsPointer(), p);
         }
     }
 
@@ -1029,7 +1030,7 @@ public static unsafe partial class Raylib
     {
         fixed (Mesh* p = &mesh)
         {
-            GenMeshTangents(p);
+            interop.Raylib.GenMeshTangents(p);
         }
     }
 
@@ -1038,7 +1039,7 @@ public static unsafe partial class Raylib
     {
         fixed (Wave* p = &wave)
         {
-            WaveFormat(p, sampleRate, sampleSize, channels);
+            interop.Raylib.WaveFormat(p, sampleRate, sampleSize, channels);
         }
     }
 
@@ -1047,7 +1048,7 @@ public static unsafe partial class Raylib
     {
         fixed (Wave* p = &wave)
         {
-            WaveCrop(p, initFrame, finalFrame);
+            interop.Raylib.WaveCrop(p, initFrame, finalFrame);
         }
     }
 
@@ -1056,7 +1057,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawLineStrip(p, pointCount, color);
+            interop.Raylib.DrawLineStrip(p, pointCount, color);
         }
     }
 
@@ -1065,7 +1066,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawTriangleFan(p, pointCount, color);
+            interop.Raylib.DrawTriangleFan(p, pointCount, color);
         }
     }
 
@@ -1074,7 +1075,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawTriangleStrip(p, pointCount, color);
+            interop.Raylib.DrawTriangleStrip(p, pointCount, color);
         }
     }
 
@@ -1083,7 +1084,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawSplineLinear(p, pointCount, thick, color);
+            interop.Raylib.DrawSplineLinear(p, pointCount, thick, color);
         }
     }
 
@@ -1092,7 +1093,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawSplineBasis(p, pointCount, thick, color);
+            interop.Raylib.DrawSplineBasis(p, pointCount, thick, color);
         }
     }
 
@@ -1101,7 +1102,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawSplineCatmullRom(p, pointCount, thick, color);
+            interop.Raylib.DrawSplineCatmullRom(p, pointCount, thick, color);
         }
     }
 
@@ -1110,7 +1111,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawSplineBezierQuadratic(p, pointCount, thick, color);
+            interop.Raylib.DrawSplineBezierQuadratic(p, pointCount, thick, color);
         }
     }
 
@@ -1119,7 +1120,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector2* p = points)
         {
-            DrawSplineBezierCubic(p, pointCount, thick, color);
+            interop.Raylib.DrawSplineBezierCubic(p, pointCount, thick, color);
         }
     }
 
@@ -1127,7 +1128,7 @@ public static unsafe partial class Raylib
     public static void DrawText(string text, int posX, int posY, int fontSize, Color color)
     {
         using var str1 = text.ToUtf8Buffer();
-        DrawText(str1.AsPointer(), posX, posY, fontSize, color);
+        interop.Raylib.DrawText(str1.AsPointer(), posX, posY, fontSize, color);
     }
 
     /// <summary>Draw text using font and additional parameters</summary>
@@ -1141,7 +1142,7 @@ public static unsafe partial class Raylib
     )
     {
         using var str1 = text.ToUtf8Buffer();
-        DrawTextEx(font, str1.AsPointer(), position, fontSize, spacing, tint);
+        interop.Raylib.DrawTextEx(font, str1.AsPointer(), position, fontSize, spacing, tint);
     }
 
     /// <summary>Draw text using Font and pro parameters (rotation)</summary>
@@ -1157,21 +1158,21 @@ public static unsafe partial class Raylib
     )
     {
         using var str1 = text.ToUtf8Buffer();
-        DrawTextPro(font, str1.AsPointer(), position, origin, rotation, fontSize, spacing, tint);
+        interop.Raylib.DrawTextPro(font, str1.AsPointer(), position, origin, rotation, fontSize, spacing, tint);
     }
 
     /// <summary>Measure string width for default font</summary>
     public static int MeasureText(string text, int fontSize)
     {
         using var str1 = text.ToUtf8Buffer();
-        return MeasureText(str1.AsPointer(), fontSize);
+        return interop.Raylib.MeasureText(str1.AsPointer(), fontSize);
     }
 
     /// <summary>Measure string size for Font</summary>
     public static Vector2 MeasureTextEx(Font font, string text, float fontSize, float spacing)
     {
         using var str1 = text.ToUtf8Buffer();
-        return MeasureTextEx(font, str1.AsPointer(), fontSize, spacing);
+        return interop.Raylib.MeasureTextEx(font, str1.AsPointer(), fontSize, spacing);
     }
 
     /// <summary>Get all codepoints in a string, codepoints count returned by parameters</summary>
@@ -1180,9 +1181,9 @@ public static unsafe partial class Raylib
         using var str1 = text.ToUtf8Buffer();
         fixed (int* c = &count)
         {
-            var pointsPtr = LoadCodepoints(str1.AsPointer(), c);
+            var pointsPtr = interop.Raylib.LoadCodepoints(str1.AsPointer(), c);
             var codepoints = new ReadOnlySpan<int>(pointsPtr, count).ToArray();
-            UnloadCodepoints(pointsPtr);
+            interop.Raylib.UnloadCodepoints(pointsPtr);
             return codepoints;
         }
     }
@@ -1191,7 +1192,7 @@ public static unsafe partial class Raylib
     public static int GetCodepointCount(string text)
     {
         using var str1 = text.ToUtf8Buffer();
-        return GetCodepointCount(str1.AsPointer());
+        return interop.Raylib.GetCodepointCount(str1.AsPointer());
     }
 
     /// <summary>Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure</summary>
@@ -1200,7 +1201,7 @@ public static unsafe partial class Raylib
         using var str1 = text.ToUtf8Buffer();
         fixed (int* p = &codepointSize)
         {
-            return GetCodepoint(str1.AsPointer(), p);
+            return interop.Raylib.GetCodepoint(str1.AsPointer(), p);
         }
     }
 
@@ -1209,7 +1210,7 @@ public static unsafe partial class Raylib
     {
         fixed (int* l1 = &utf8Size)
         {
-            var ptr = CodepointToUTF8(codepoint, l1);
+            var ptr = interop.Raylib.CodepointToUTF8(codepoint, l1);
             return Utf8StringUtils.GetUTF8String(ptr);
         }
     }
@@ -1219,9 +1220,9 @@ public static unsafe partial class Raylib
     {
         fixed (int* c1 = codepoints)
         {
-            var ptr = LoadUTF8(c1, length);
+            var ptr = interop.Raylib.LoadUTF8(c1, length);
             var text = Utf8StringUtils.GetUTF8String(ptr);
-            MemFree(ptr);
+            interop.Raylib.MemFree(ptr);
             return text;
         }
     }
@@ -1230,21 +1231,21 @@ public static unsafe partial class Raylib
     public static Model LoadModel(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadModel(str1.AsPointer());
+        return interop.Raylib.LoadModel(str1.AsPointer());
     }
 
     /// <summary>Export mesh data to file, returns true on success</summary>
     public static CBool ExportMesh(Mesh mesh, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportMesh(mesh, str1.AsPointer());
+        return interop.Raylib.ExportMesh(mesh, str1.AsPointer());
     }
 
     /// <summary>Export mesh as code file (.h) defining multiple arrays of vertex attributes</summary>
     public static CBool ExportMeshAsCode(Mesh mesh, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportMeshAsCode(mesh, str1.AsPointer());
+        return interop.Raylib.ExportMeshAsCode(mesh, str1.AsPointer());
     }
 
     /// <summary>Draw a triangle strip defined by points</summary>
@@ -1252,7 +1253,7 @@ public static unsafe partial class Raylib
     {
         fixed (Vector3* p = points)
         {
-            DrawTriangleStrip3D(p, pointCount, color);
+            interop.Raylib.DrawTriangleStrip3D(p, pointCount, color);
         }
     }
 
@@ -1261,7 +1262,7 @@ public static unsafe partial class Raylib
     {
         fixed (Matrix4x4* p = transforms)
         {
-            DrawMeshInstanced(mesh, material, p, instances);
+            interop.Raylib.DrawMeshInstanced(mesh, material, p, instances);
         }
     }
 
@@ -1269,7 +1270,7 @@ public static unsafe partial class Raylib
     public static Wave LoadWave(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadWave(str1.AsPointer());
+        return interop.Raylib.LoadWave(str1.AsPointer());
     }
 
     /// <summary>
@@ -1284,7 +1285,7 @@ public static unsafe partial class Raylib
 
         fixed (byte* fileDataNative = fileData)
         {
-            Wave wave = LoadWaveFromMemory(
+            Wave wave = interop.Raylib.LoadWaveFromMemory(
                 fileTypeNative.AsPointer(),
                 fileDataNative,
                 fileData.Length
@@ -1298,28 +1299,28 @@ public static unsafe partial class Raylib
     public static Sound LoadSound(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadSound(str1.AsPointer());
+        return interop.Raylib.LoadSound(str1.AsPointer());
     }
 
     /// <summary>Export wave data to file</summary>
     public static CBool ExportWave(Wave wave, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportWave(wave, str1.AsPointer());
+        return interop.Raylib.ExportWave(wave, str1.AsPointer());
     }
 
     /// <summary>Export wave sample data to code (.h)</summary>
     public static CBool ExportWaveAsCode(Wave wave, string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return ExportWaveAsCode(wave, str1.AsPointer());
+        return interop.Raylib.ExportWaveAsCode(wave, str1.AsPointer());
     }
 
     /// <summary>Load music stream from file</summary>
     public static Music LoadMusicStream(string fileName)
     {
         using var str1 = fileName.ToAnsiBuffer();
-        return LoadMusicStream(str1.AsPointer());
+        return interop.Raylib.LoadMusicStream(str1.AsPointer());
     }
 
     /// <summary>
@@ -1334,7 +1335,7 @@ public static unsafe partial class Raylib
 
         fixed (byte* fileDataNative = fileData)
         {
-            Music music = LoadMusicStreamFromMemory(
+            Music music = interop.Raylib.LoadMusicStreamFromMemory(
                 fileTypeNative.AsPointer(),
                 fileDataNative,
                 fileData.Length
@@ -1352,7 +1353,7 @@ public static unsafe partial class Raylib
         if (AudioMixed.Callback == null)
         {
             AudioMixed.Callback = processor;
-            AttachAudioMixedProcessor(&AudioMixed.Processor);
+            interop.Raylib.AttachAudioMixedProcessor(&AudioMixed.Processor);
         }
     }
 
@@ -1363,7 +1364,7 @@ public static unsafe partial class Raylib
     {
         if (AudioMixed.Callback == processor)
         {
-            DetachAudioMixedProcessor(&AudioMixed.Processor);
+            interop.Raylib.DetachAudioMixedProcessor(&AudioMixed.Processor);
             AudioMixed.Callback = null;
         }
     }
@@ -1390,7 +1391,7 @@ public static unsafe partial class Raylib
         ref Texture2D texture
     )
     {
-        SetMaterialTexture(&model.Materials[materialIndex], mapIndex, texture);
+        interop.Raylib.SetMaterialTexture(&model.Materials[materialIndex], mapIndex, texture);
     }
 
     public static void SetMaterialShader(ref Model model, int materialIndex, ref Shader shader)
@@ -1399,24 +1400,24 @@ public static unsafe partial class Raylib
     }
 
     /// <summary>Get a ray trace from mouse position</summary>
-    [ObsoleteAttribute("This method is obsolete. Call GetScreenToWorldRay instead.")]
+    [Obsolete("This method is obsolete. Call GetScreenToWorldRay instead.")]
     public static Ray GetMouseRay(Vector2 mousePosition, Camera3D camera)
     {
-        return GetScreenToWorldRay(mousePosition, camera);
+        return interop.Raylib.GetScreenToWorldRay(mousePosition, camera);
     }
 
     /// <summary>Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS</summary>
     public static AutomationEventList LoadAutomationEventList(string fileName)
     {
         using var str1 = fileName.ToUtf8Buffer();
-        return LoadAutomationEventList(str1.AsPointer());
+        return interop.Raylib.LoadAutomationEventList(str1.AsPointer());
     }
 
     /// <summary>Export automation events list as text file</summary>
     public static CBool ExportAutomationEventList(AutomationEventList list, string fileName)
     {
         using var str1 = fileName.ToUtf8Buffer();
-        return ExportAutomationEventList(list, str1.AsPointer());
+        return interop.Raylib.ExportAutomationEventList(list, str1.AsPointer());
     }
 
     /// <summary>Set automation event list to record to</summary>
@@ -1424,7 +1425,7 @@ public static unsafe partial class Raylib
     {
         fixed (AutomationEventList* p = &list)
         {
-            SetAutomationEventList(p);
+            interop.Raylib.SetAutomationEventList(p);
         }
     }
 }

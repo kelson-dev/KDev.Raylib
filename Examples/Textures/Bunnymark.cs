@@ -12,7 +12,8 @@
 
 using System.Diagnostics;
 using System.Numerics;
-using static Raylib_cs.Raylib;
+using KDev.Raylib.types;
+using static KDev.Raylib.types.Raylib;
 
 namespace Examples.Textures;
 
@@ -35,9 +36,9 @@ public static class Bunnymark
             GetRandomValue(-250, 250) / (float)TARGET_FPS,
             GetRandomValue(-250, 250) / (float)TARGET_FPS);
         public Color Color { get; } = new(
-            GetRandomValue(50, 240),
-            GetRandomValue(80, 240),
-            GetRandomValue(100, 240), 255);
+            (int)GetRandomValue(50, 240),
+            (int)GetRandomValue(80, 240),
+            (int)GetRandomValue(100, 240), 255);
     }
 
     public static int Main()

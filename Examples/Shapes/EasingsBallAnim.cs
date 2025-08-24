@@ -9,8 +9,9 @@
 *
 ********************************************************************************************/
 
-using static Raylib_cs.Raylib;
+using static KDev.Raylib.types.Raylib;
 using Examples.Shared;
+using KDev.Raylib.types;
 
 namespace Examples.Shapes;
 

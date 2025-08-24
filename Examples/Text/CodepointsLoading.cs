@@ -15,7 +15,8 @@ using System.Numerics;
 using System.Linq;
 using System.Globalization;
 using System.Collections.Generic;
-using static Raylib_cs.Raylib;
+using KDev.Raylib.types;
+using static KDev.Raylib.types.Raylib;
 
 namespace Examples.Text;
 

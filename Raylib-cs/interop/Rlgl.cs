@@ -3,8 +3,10 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
+using KDev.Raylib.types;
+using KDev.Raylib.types.native;
 
-namespace Raylib_cs;
+namespace KDev.Raylib.interop;
 
 [SuppressUnmanagedCodeSecurity]
 public static unsafe partial class Rlgl

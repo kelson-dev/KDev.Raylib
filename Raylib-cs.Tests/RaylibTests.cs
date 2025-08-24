@@ -1,3 +1,4 @@
+using KDev.Raylib.types;
 using Xunit;
 
 namespace Raylib_cs.Tests;
