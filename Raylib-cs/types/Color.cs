@@ -42,6 +42,41 @@ public partial struct Color
     public static readonly Color Blank = new Color(0, 0, 0, 0);
     public static readonly Color Magenta = new Color(255, 0, 255, 255);
     public static readonly Color RayWhite = new Color(245, 245, 245, 255);
+    
+    public static bool TryGetByName(string name, out Color color)
+    {
+        color = name switch
+        {
+            nameof(LightGray) => LightGray,
+            nameof(Gray) => Gray,
+            nameof(DarkGray) => DarkGray,
+            nameof(Yellow) => Yellow,
+            nameof(Gold) => Gold,
+            nameof(Orange) => Orange,
+            nameof(Pink) => Pink,
+            nameof(Red) => Red,
+            nameof(Maroon) => Maroon,
+            nameof(Green) => Green,
+            nameof(Lime) => Lime,
+            nameof(DarkGreen) => DarkGreen,
+            nameof(SkyBlue) => SkyBlue,
+            nameof(Blue) => Blue,
+            nameof(DarkBlue) => DarkBlue,
+            nameof(Purple) => Purple,
+            nameof(Violet) => Violet,
+            nameof(DarkPurple) => DarkPurple,
+            nameof(Beige) => Beige,
+            nameof(Brown) => Brown,
+            nameof(DarkBrown) => DarkBrown,
+            nameof(White) => White,
+            nameof(Black) => Black,
+            nameof(Blank) => Blank,
+            nameof(Magenta) => Magenta,
+            nameof(RayWhite) => RayWhite,
+            _ => new Color(254, 254, 254, 255)
+        };
+        return (color.R != 254 && color.G != 254 && color.B != 254 && color.A != 255);
+    } 
 
     /// <summary>
     /// Constructor with transparency

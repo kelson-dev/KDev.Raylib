@@ -1,6 +1,8 @@
+using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Security;
+using System.Text;
 
 namespace Raylib_cs;
 
@@ -10,7 +12,11 @@ public static unsafe partial class Rlgl
     /// <summary>
     /// Used by DllImport to load the native library
     /// </summary>
+#if DEBUG
     public const string NativeLibName = "raylib";
+#else
+    public const string NativeLibName = "raylib.lib";
+#endif
 
     public const int DEFAULT_BATCH_BUFFER_ELEMENTS = 8192;
     public const int DEFAULT_BATCH_BUFFERS = 1;
@@ -55,6 +61,19 @@ public static unsafe partial class Rlgl
     public const int DYNAMIC_READ = 0x88E9;
     public const int DYNAMIC_COPY = 0x88EA;
 
+    public enum BufferUsageHint : int
+    {
+        StreamDraw = STREAM_DRAW,
+        StreamRead = STREAM_READ,
+        StreamCopy = STREAM_COPY,
+        StaticDraw = STATIC_DRAW,
+        StaticRead = STATIC_READ,
+        StaticCopy = STATIC_COPY,
+        DynamicDraw = DYNAMIC_DRAW,
+        DynamicRead = DYNAMIC_READ,
+        DynamicCopy = DYNAMIC_COPY
+    }
+    
     // GL blending factors
     public const int ZERO = 0;
     public const int ONE = 1;
@@ -698,7 +717,25 @@ public static unsafe partial class Rlgl
     /// <summary>Compile custom shader and return shader id<br/>
     /// (type: VERTEX_SHADER, FRAGMENT_SHADER, COMPUTE_SHADER)</summary>
     [DllImport(NativeLibName, EntryPoint = "rlCompileShader", CallingConvention = CallingConvention.Cdecl)]
-    public static extern uint CompileShader(sbyte* shaderCode, int type);
+    private static extern uint CompileShader(sbyte* shaderCode, int type);
+
+    public static uint CompileShader(string shaderCode, ShaderType type)
+    {
+        Span<byte> codeData = stackalloc byte[shaderCode.Length + 1];
+        Encoding.UTF8.GetBytes(shaderCode.AsSpan(), codeData);
+        fixed (byte* codePtr = codeData)
+        {
+            return CompileShader((sbyte*)codePtr, (int)type);
+        }
+    }
+    
+    public static uint CompileShader(ReadOnlySpan<byte> shaderCode, ShaderType type)
+    {
+        fixed (byte* codePtr = shaderCode)
+        {
+            return CompileShader((sbyte*)codePtr, (int)type);
+        }
+    }
 
     /// <summary>Load custom shader program</summary>
     [DllImport(NativeLibName, EntryPoint = "rlLoadShaderProgram", CallingConvention = CallingConvention.Cdecl)]
@@ -712,6 +749,16 @@ public static unsafe partial class Rlgl
     [DllImport(NativeLibName, EntryPoint = "rlGetLocationUniform", CallingConvention = CallingConvention.Cdecl)]
     public static extern int GetLocationUniform(uint shaderId, sbyte* uniformName);
 
+    public static int GetLocationUniform(uint shaderId, string uniformName)
+    {
+        Span<byte> nameData = stackalloc byte[uniformName.Length + 1];
+        Encoding.UTF8.GetBytes(uniformName.AsSpan(), nameData);
+        fixed (byte* namePtr = nameData)
+        {
+            return GetLocationUniform(shaderId, (sbyte*)namePtr);
+        }
+    }
+
     /// <summary>Get shader location attribute</summary>
     [DllImport(NativeLibName, EntryPoint = "rlGetLocationAttrib", CallingConvention = CallingConvention.Cdecl)]
     public static extern int GetLocationAttrib(uint shaderId, sbyte* attribName);
@@ -719,6 +766,11 @@ public static unsafe partial class Rlgl
     /// <summary>Set shader value uniform</summary>
     [DllImport(NativeLibName, EntryPoint = "rlSetUniform", CallingConvention = CallingConvention.Cdecl)]
     public static extern void SetUniform(int locIndex, void* value, int uniformType, int count);
+
+    public static void SetUniform<T>(int locIndex, T value, ShaderUniformDataType type) where T : unmanaged
+    {
+        SetUniform(locIndex, &value, (int)type, 1);
+    }
 
     /// <summary>Set shader value matrix</summary>
     [DllImport(NativeLibName, EntryPoint = "rlSetUniformMatrix", CallingConvention = CallingConvention.Cdecl)]
@@ -754,6 +806,16 @@ public static unsafe partial class Rlgl
     [DllImport(NativeLibName, EntryPoint = "rlLoadShaderBuffer", CallingConvention = CallingConvention.Cdecl)]
     public static extern uint LoadShaderBuffer(uint size, void* data, int usageHint);
 
+    public static uint LoadShaderBuffer(uint size, int usageHint)
+    {
+        return LoadShaderBuffer(size, null, usageHint);
+    }
+
+    public static uint LoadShaderBuffer<T>(int usageHint) where T : unmanaged
+    {
+        return LoadShaderBuffer((uint)sizeof(T), null, usageHint);
+    }
+
     /// <summary>Unload shader storage buffer object (SSBO)</summary>
     [DllImport(NativeLibName, EntryPoint = "rlUnloadShaderBuffer", CallingConvention = CallingConvention.Cdecl)]
     public static extern void UnloadShaderBuffer(uint ssboId);
@@ -762,6 +824,22 @@ public static unsafe partial class Rlgl
     [DllImport(NativeLibName, EntryPoint = "rlUpdateShaderBuffer", CallingConvention = CallingConvention.Cdecl)]
     public static extern void UpdateShaderBuffer(uint id, void* data, uint dataSize, uint offset);
 
+    public static void UpdateShaderBuffer(uint id, Span<byte> data, uint count, uint offset)
+    {
+        fixed (byte* destPtr = &data[0])
+        {
+            UpdateShaderBuffer(id, destPtr, count, offset);
+        }
+    }
+    
+    public static void UpdateShaderBuffer<T>(uint id, in T data) where T : unmanaged
+    {
+        fixed (T* dataPtr = &data)
+        {
+            UpdateShaderBuffer(id, dataPtr, (uint)sizeof(T), 0);
+        }
+    }
+
     /// <summary>Bind SSBO buffer data</summary>
     [DllImport(NativeLibName, EntryPoint = "rlBindShaderBuffer", CallingConvention = CallingConvention.Cdecl)]
     public static extern void BindShaderBuffer(uint id, uint index);
@@ -769,6 +847,21 @@ public static unsafe partial class Rlgl
     /// <summary>Read SSBO buffer data (GPU->CPU)</summary>
     [DllImport(NativeLibName, EntryPoint = "rlReadShaderBuffer", CallingConvention = CallingConvention.Cdecl)]
     public static extern void ReadShaderBuffer(uint id, void* dest, uint count, uint offset);
+
+    public static void ReadShaderBuffer(uint id, Span<byte> dest, uint count, uint offset)
+    {
+        fixed (byte* destPtr = &dest[0])
+        {
+            ReadShaderBuffer(id, destPtr, count, offset);
+        }
+    }
+
+    public static T ReadShaderBuffer<T>(uint id) where T : unmanaged
+    {
+        Span<byte> data = stackalloc byte[sizeof(T)];
+        ReadShaderBuffer(id, data, (uint)sizeof(T), 0);
+        return MemoryMarshal.Read<T>(data);
+    }
 
     /// <summary>Copy SSBO data between buffers</summary>
     [DllImport(NativeLibName, EntryPoint = "rlCopyShaderBuffer", CallingConvention = CallingConvention.Cdecl)]

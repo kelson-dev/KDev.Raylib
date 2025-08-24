@@ -11,7 +11,11 @@ public static unsafe partial class Raylib
     /// <summary>
     /// Used by DllImport to load the native library
     /// </summary>
+#if DEBUG
     public const string NativeLibName = "raylib";
+#else
+    public const string NativeLibName = "raylib.lib";
+#endif
 
     public const string RAYLIB_VERSION = "5.5";
 
@@ -1424,7 +1428,7 @@ public static unsafe partial class Raylib
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Image LoadImageAnim(sbyte* fileName, int* frames);
 
-    /// <summary>Load image from memory buffer, fileType refers to extension: i.e. ".png"</summary>
+    /// <summary>Load image from memory buffer, fileType refers to extension: i.e. "png"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Image LoadImageFromMemory(sbyte* fileType, byte* fileData, int dataSize);
 
@@ -1976,7 +1980,7 @@ public static unsafe partial class Raylib
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Font LoadFontFromImage(Image image, Color key, int firstChar);
 
-    /// <summary>Load font from memory buffer, fileType refers to extension: i.e. ".ttf"</summary>
+    /// <summary>Load font from memory buffer, fileType refers to extension: i.e. "ttf"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Font LoadFontFromMemory(
         sbyte* fileType,
@@ -1986,6 +1990,20 @@ public static unsafe partial class Raylib
         int* codepoints,
         int codepointCount
     );
+    
+    public static Font LoadFontFromMemory(
+        ReadOnlySpan<byte> fileType,
+        ReadOnlySpan<byte> fileData,
+        int fontSize,
+        ReadOnlySpan<int> codepoints)
+    {
+        fixed (byte* fileTypePtr = fileType)
+        fixed (byte* fileDataPtr = fileData)
+        fixed (int* codepointsPtr = codepoints)
+        {
+            return LoadFontFromMemory((sbyte*)fileTypePtr, fileDataPtr, fileData.Length, fontSize, codepointsPtr, codepoints.Length);
+        }
+    }
 
     /// <summary>Check if a font is valid (font data loaded, WARNING: GPU texture not checked)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2034,7 +2052,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Draw text (using default font)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void DrawText(sbyte* text, int posX, int posY, int fontSize, Color color);
+    private static extern void DrawText(sbyte* text, int posX, int posY, int fontSize, Color color);
 
     /// <summary>Draw text using font and additional parameters</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2046,6 +2064,19 @@ public static unsafe partial class Raylib
         float spacing,
         Color tint
     );
+    
+    public static void DrawTextEx(Font font,
+        ReadOnlySpan<byte> text,
+        Vector2 position,
+        float fontSize = 10,
+        float spacing = 1,
+        Color tint = default)
+    {
+        fixed (byte* textPtr = text)
+        {
+            DrawTextEx(font, (sbyte*)textPtr, position, fontSize, spacing, tint);
+        }
+    }
 
     /// <summary>Draw text using Font and pro parameters (rotation)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2574,6 +2605,22 @@ public static unsafe partial class Raylib
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Material* LoadMaterials(sbyte* fileName, int* materialCount);
 
+    public static Material* LoadMaterials(string fileName, ref int materialCount)
+    {
+
+        int count;
+        sbyte* nativeFileName = (sbyte*)Marshal.StringToHGlobalAnsi(fileName).ToPointer();
+        Material* materials = LoadMaterials(nativeFileName, &count);
+        Marshal.FreeHGlobal((IntPtr)nativeFileName);
+
+        if (materialCount != count)
+        {
+            materialCount = count;
+        }
+
+        return materials;
+    }
+
     /// <summary>Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Material LoadMaterialDefault();
@@ -2694,7 +2741,7 @@ public static unsafe partial class Raylib
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Wave LoadWave(sbyte* fileName);
 
-    /// <summary>Load wave from memory buffer, fileType refers to extension: i.e. ".wav"</summary>
+    /// <summary>Load wave from memory buffer, fileType refers to extension: i.e. "wav"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Wave LoadWaveFromMemory(sbyte* fileType, byte* fileData, int dataSize);
 

@@ -21,7 +21,11 @@ public static unsafe partial class Raymath
     /// <summary>
     /// Used by DllImport to load the native library
     /// </summary>
+#if DEBUG
     public const string NativeLibName = "raylib";
+#else
+    public const string NativeLibName = "raylib.lib";
+#endif
 
     /// <summary>Clamp float value</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]

@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+        <None Remove="raylib.dll"/>
+        <None Include="raylib.dll">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <Pack>true</Pack>
+            <PackagePath>runtimes/win-x64/native/raylib.dll</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Release'">
+        <None Remove="raylib.dll"/>
+        <DirectPInvoke Include="raylib.lib"/>
+        <!-- link raylib.lib as a native library -->
+        <NativeLibrary Include="raylib.lib"/>
+        <!-- transitive dependency for raylib -->
+        <NativeLibrary Include="winmm.lib" Condition="$(RuntimeIdentifier.StartsWith('win'))"/>
+        <NativeLibrary Include="gdi32.lib" Condition="$(RuntimeIdentifier.StartsWith('win'))"/>
+        <NativeLibrary Include="user32.lib" Condition="$(RuntimeIdentifier.StartsWith('win'))"/>
+        <NativeLibrary Include="shell32.lib" Condition="$(RuntimeIdentifier.StartsWith('win'))"/>
+        <None Include="raylib.lib" Condition="Exists('raylib.lib')">
+            <Pack>true</Pack>
+            <PackagePath>runtimes/win-x64/native/raylib.lib</PackagePath>
+        </None>
+    </ItemGroup>
+</Project>
