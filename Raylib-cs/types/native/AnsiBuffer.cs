@@ -15,9 +15,9 @@ public readonly ref struct AnsiBuffer
         _data = Marshal.StringToHGlobalAnsi(text);
     }
 
-    public unsafe sbyte* AsPointer()
+    public unsafe byte* AsPointer()
     {
-        return (sbyte*)_data.ToPointer();
+        return (byte*)_data.ToPointer();
     }
 
     public void Dispose()

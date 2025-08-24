@@ -16,9 +16,9 @@ public readonly ref struct Utf8Buffer
         _data = Marshal.StringToCoTaskMemUTF8(text);
     }
 
-    public unsafe sbyte* AsPointer()
+    public unsafe byte* AsPointer()
     {
-        return (sbyte*)_data.ToPointer();
+        return (byte*)_data.ToPointer();
     }
 
     public void Dispose()
@@ -50,7 +50,7 @@ public static class Utf8StringUtils
         return byteArray;
     }
 
-    public static unsafe string GetUTF8String(sbyte* bytes)
+    public static unsafe string GetUTF8String(byte* bytes)
     {
         return Marshal.PtrToStringUTF8((IntPtr)bytes);
     }

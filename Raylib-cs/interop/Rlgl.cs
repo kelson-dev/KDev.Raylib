@@ -73,7 +73,7 @@ public static unsafe partial class Rlgl
         DynamicRead = DYNAMIC_READ,
         DynamicCopy = DYNAMIC_COPY
     }
-    
+
     // GL blending factors
     public const int ZERO = 0;
     public const int ONE = 1;
@@ -664,7 +664,7 @@ public static unsafe partial class Rlgl
 
     /// <summary>Get OpenGL internal formats</summary>
     [DllImport(NativeLibName, EntryPoint = "rlGetPixelFormatName", CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetPixelFormatName(PixelFormat format);
+    public static extern byte* GetPixelFormatName(PixelFormat format);
 
     /// <summary>Unload texture from GPU memory</summary>
     [DllImport(NativeLibName, EntryPoint = "rlUnloadTexture", CallingConvention = CallingConvention.Cdecl)]
@@ -712,12 +712,12 @@ public static unsafe partial class Rlgl
 
     /// <summary>Load shader from code strings</summary>
     [DllImport(NativeLibName, EntryPoint = "rlLoadShaderCode", CallingConvention = CallingConvention.Cdecl)]
-    public static extern uint LoadShaderCode(sbyte* vsCode, sbyte* fsCode);
+    public static extern uint LoadShaderCode(byte* vsCode, byte* fsCode);
 
     /// <summary>Compile custom shader and return shader id<br/>
     /// (type: VERTEX_SHADER, FRAGMENT_SHADER, COMPUTE_SHADER)</summary>
     [DllImport(NativeLibName, EntryPoint = "rlCompileShader", CallingConvention = CallingConvention.Cdecl)]
-    private static extern uint CompileShader(sbyte* shaderCode, int type);
+    private static extern uint CompileShader(byte* shaderCode, int type);
 
     public static uint CompileShader(string shaderCode, ShaderType type)
     {
@@ -725,15 +725,15 @@ public static unsafe partial class Rlgl
         Encoding.UTF8.GetBytes(shaderCode.AsSpan(), codeData);
         fixed (byte* codePtr = codeData)
         {
-            return CompileShader((sbyte*)codePtr, (int)type);
+            return CompileShader((byte*)codePtr, (int)type);
         }
     }
-    
+
     public static uint CompileShader(ReadOnlySpan<byte> shaderCode, ShaderType type)
     {
         fixed (byte* codePtr = shaderCode)
         {
-            return CompileShader((sbyte*)codePtr, (int)type);
+            return CompileShader((byte*)codePtr, (int)type);
         }
     }
 
@@ -747,7 +747,7 @@ public static unsafe partial class Rlgl
 
     /// <summary>Get shader location uniform</summary>
     [DllImport(NativeLibName, EntryPoint = "rlGetLocationUniform", CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetLocationUniform(uint shaderId, sbyte* uniformName);
+    public static extern int GetLocationUniform(uint shaderId, byte* uniformName);
 
     public static int GetLocationUniform(uint shaderId, string uniformName)
     {
@@ -755,13 +755,13 @@ public static unsafe partial class Rlgl
         Encoding.UTF8.GetBytes(uniformName.AsSpan(), nameData);
         fixed (byte* namePtr = nameData)
         {
-            return GetLocationUniform(shaderId, (sbyte*)namePtr);
+            return GetLocationUniform(shaderId, (byte*)namePtr);
         }
     }
 
     /// <summary>Get shader location attribute</summary>
     [DllImport(NativeLibName, EntryPoint = "rlGetLocationAttrib", CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetLocationAttrib(uint shaderId, sbyte* attribName);
+    public static extern int GetLocationAttrib(uint shaderId, byte* attribName);
 
     /// <summary>Set shader value uniform</summary>
     [DllImport(NativeLibName, EntryPoint = "rlSetUniform", CallingConvention = CallingConvention.Cdecl)]
@@ -831,7 +831,7 @@ public static unsafe partial class Rlgl
             UpdateShaderBuffer(id, destPtr, count, offset);
         }
     }
-    
+
     public static void UpdateShaderBuffer<T>(uint id, in T data) where T : unmanaged
     {
         fixed (T* dataPtr = &data)

@@ -43,7 +43,7 @@ struct VaListLinuxX64
 public static unsafe class Logging
 {
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-    public static unsafe void LogConsole(int msgType, sbyte* text, sbyte* args)
+    public static unsafe void LogConsole(int msgType, byte* text, byte* args)
     {
         var message = GetLogMessage(new IntPtr(text), new IntPtr(args));
         Console.WriteLine(message);

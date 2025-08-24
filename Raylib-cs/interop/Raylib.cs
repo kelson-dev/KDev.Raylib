@@ -36,7 +36,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Initialize window and OpenGL context</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void InitWindow(int width, int height, sbyte* title);
+    public static extern void InitWindow(int width, int height, byte* title);
 
     /// <summary>Check if KEY_ESCAPE pressed or Close icon pressed</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -116,7 +116,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Set title for window</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetWindowTitle(sbyte* title);
+    public static extern void SetWindowTitle(byte* title);
 
     /// <summary>Set window position on screen</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -208,11 +208,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Get the human-readable, UTF-8 encoded name of the specified monitor</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetMonitorName(int monitor);
+    public static extern byte* GetMonitorName(int monitor);
 
     /// <summary>Get clipboard text content</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetClipboardText();
+    public static extern byte* GetClipboardText();
 
     /// <summary>Get clipboard image content (only works on Windows)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -220,7 +220,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Set clipboard text content</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetClipboardText(sbyte* text);
+    public static extern void SetClipboardText(byte* text);
 
     /// <summary>Enable waiting for events on EndDrawing(), no automatic event polling</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -360,11 +360,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Load shader from files and bind default locations</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Shader LoadShader(sbyte* vsFileName, sbyte* fsFileName);
+    public static extern Shader LoadShader(byte* vsFileName, byte* fsFileName);
 
     /// <summary>Load shader from code strings and bind default locations</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Shader LoadShaderFromMemory(sbyte* vsCode, sbyte* fsCode);
+    public static extern Shader LoadShaderFromMemory(byte* vsCode, byte* fsCode);
 
     /// <summary>Check if a shader is valid (loaded on GPU)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -372,11 +372,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Get shader uniform location</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetShaderLocation(Shader shader, sbyte* uniformName);
+    public static extern int GetShaderLocation(Shader shader, byte* uniformName);
 
     /// <summary>Get shader attribute location</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetShaderLocationAttrib(Shader shader, sbyte* attribName);
+    public static extern int GetShaderLocationAttrib(Shader shader, byte* attribName);
 
     /// <summary>Set shader uniform value</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -484,7 +484,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Takes a screenshot of current screen (saved a .png)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void TakeScreenshot(sbyte* fileName);
+    public static extern void TakeScreenshot(byte* fileName);
 
     /// <summary>Setup window configuration flags (view FLAGS)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -492,7 +492,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void TraceLog(TraceLogLevel logLevel, sbyte* text);
+    public static extern void TraceLog(TraceLogLevel logLevel, byte* text);
 
     /// <summary>Set the current threshold (minimum) log level</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -516,32 +516,32 @@ public static unsafe partial class Raylib
 
     /// <summary>Set custom trace log</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetTraceLogCallback(delegate* unmanaged[Cdecl]<int, sbyte*, sbyte*, void> callback);
+    public static extern void SetTraceLogCallback(delegate* unmanaged[Cdecl]<int, byte*, byte*, void> callback);
 
     /// <summary>Set custom file binary data loader</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetLoadFileDataCallback(delegate* unmanaged[Cdecl]<sbyte*, int*, byte*> callback);
+    public static extern void SetLoadFileDataCallback(delegate* unmanaged[Cdecl]<byte*, int*, byte*> callback);
 
     /// <summary>Set custom file binary data saver</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void SetSaveFileDataCallback(
-        delegate* unmanaged[Cdecl]<sbyte*, void*, int, CBool> callback
+        delegate* unmanaged[Cdecl]<byte*, void*, int, CBool> callback
     );
 
     /// <summary>Set custom file text data loader</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetLoadFileTextCallback(delegate* unmanaged[Cdecl]<sbyte*, sbyte*> callback);
+    public static extern void SetLoadFileTextCallback(delegate* unmanaged[Cdecl]<byte*, byte*> callback);
 
     /// <summary>Set custom file text data saver</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void SetSaveFileTextCallback(delegate* unmanaged[Cdecl]<sbyte*, sbyte*, CBool> callback);
+    public static extern void SetSaveFileTextCallback(delegate* unmanaged[Cdecl]<byte*, byte*, CBool> callback);
 
 
     // Files management functions
 
     /// <summary>Load file data as byte array (read)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern byte* LoadFileData(sbyte* fileName, int* dataSize);
+    public static extern byte* LoadFileData(byte* fileName, int* dataSize);
 
     /// <summary>Unload file data allocated by LoadFileData()</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -549,79 +549,79 @@ public static unsafe partial class Raylib
 
     /// <summary>Save data to file from byte array (write), returns true on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool SaveFileData(sbyte* fileName, void* data, int dataSize);
+    public static extern CBool SaveFileData(byte* fileName, void* data, int dataSize);
 
     /// <summary>Export data to code (.h), returns true on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportDataAsCode(byte* data, int dataSize, sbyte* fileName);
+    public static extern CBool ExportDataAsCode(byte* data, int dataSize, byte* fileName);
 
     // Load text data from file (read), returns a '\0' terminated string
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* LoadFileText(sbyte* fileName);
+    public static extern byte* LoadFileText(byte* fileName);
 
     // Unload file text data allocated by LoadFileText()
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void UnloadFileText(sbyte* text);
+    public static extern void UnloadFileText(byte* text);
 
     // Save text data to file (write), string must be '\0' terminated, returns true on success
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool SaveFileText(sbyte* fileName, sbyte* text);
+    public static extern CBool SaveFileText(byte* fileName, byte* text);
 
     // Check if file exists
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool FileExists(sbyte* fileName);
+    public static extern CBool FileExists(byte* fileName);
 
     // Check if a directory path exists
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool DirectoryExists(sbyte* dirPath);
+    public static extern CBool DirectoryExists(byte* dirPath);
 
     /// <summary>Check file extension (including point: .png, .wav)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool IsFileExtension(sbyte* fileName, sbyte* ext);
+    public static extern CBool IsFileExtension(byte* fileName, byte* ext);
 
     /// <summary>Get file length in bytes</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetFileLength(sbyte* fileName);
+    public static extern int GetFileLength(byte* fileName);
 
     /// <summary>Get pointer to extension for a filename string (includes dot: '.png')</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetFileExtension(sbyte* fileName);
+    public static extern byte* GetFileExtension(byte* fileName);
 
     /// <summary>Get pointer to filename for a path string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetFileName(sbyte* filePath);
+    public static extern byte* GetFileName(byte* filePath);
 
     /// <summary>Get filename string without extension (uses static string)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetFileNameWithoutExt(sbyte* filePath);
+    public static extern byte* GetFileNameWithoutExt(byte* filePath);
 
     /// <summary>Get full path for a given fileName with path (uses static string)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetDirectoryPath(sbyte* filePath);
+    public static extern byte* GetDirectoryPath(byte* filePath);
 
     /// <summary>Get previous directory path for a given path (uses static string)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetPrevDirectoryPath(sbyte* dirPath);
+    public static extern byte* GetPrevDirectoryPath(byte* dirPath);
 
     /// <summary>Get current working directory (uses static string)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetWorkingDirectory();
+    public static extern byte* GetWorkingDirectory();
 
     /// <summary>Get the directory of the running application (uses static string)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetApplicationDirectory();
+    public static extern byte* GetApplicationDirectory();
 
     /// <summary>Create directories (including full path requested), returns 0 on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int MakeDirectory(sbyte* dirPath);
+    public static extern int MakeDirectory(byte* dirPath);
 
     /// <summary>Load directory filepaths</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern FilePathList LoadDirectoryFiles(sbyte* dirPath, int* count);
+    public static extern FilePathList LoadDirectoryFiles(byte* dirPath, int* count);
 
     /// <summary>Load directory filepaths with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern FilePathList LoadDirectoryFilesEx(sbyte* basePath, sbyte* filter, CBool scanSubdirs);
+    public static extern FilePathList LoadDirectoryFilesEx(byte* basePath, byte* filter, CBool scanSubdirs);
 
     /// <summary>Unload filepaths</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -629,15 +629,15 @@ public static unsafe partial class Raylib
 
     /// <summary>Check if a given path is a file or a directory</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool IsPathFile(sbyte* path);
+    public static extern CBool IsPathFile(byte* path);
 
     /// <summary>Check if fileName is valid for the platform/OS</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool IsFileNameValid(sbyte* fileName);
+    public static extern CBool IsFileNameValid(byte* fileName);
 
     /// <summary>Change working directory, return true on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ChangeDirectory(sbyte* dir);
+    public static extern CBool ChangeDirectory(byte* dir);
 
     /// <summary>Check if a file has been dropped into window</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -653,7 +653,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Get file modification time (last write time)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern long GetFileModTime(sbyte* fileName);
+    public static extern long GetFileModTime(byte* fileName);
 
 
     // Compression/Encoding functionality
@@ -668,7 +668,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Encode data to Base64 string, memory must be MemFree()</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* EncodeDataBase64(byte* data, int dataSize, int* outputSize);
+    public static extern byte* EncodeDataBase64(byte* data, int dataSize, int* outputSize);
 
     /// <summary>Decode Base64 string data, memory must be MemFree()</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -688,13 +688,13 @@ public static unsafe partial class Raylib
 
     /// <summary>Open URL with default system browser (if available)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void OpenURL(sbyte* url);
+    public static extern void OpenURL(byte* url);
 
     // Automation events functionality
 
     /// <summary>Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern AutomationEventList LoadAutomationEventList(sbyte* fileName);
+    public static extern AutomationEventList LoadAutomationEventList(byte* fileName);
 
     /// <summary>Unload automation events list from file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -702,7 +702,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Export automation events list as text file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportAutomationEventList(AutomationEventList list, sbyte* fileName);
+    public static extern CBool ExportAutomationEventList(AutomationEventList list, byte* fileName);
 
     /// <summary>Set automation event list to record to</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -775,7 +775,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Get gamepad internal name id</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* GetGamepadName(int gamepad);
+    public static extern byte* GetGamepadName(int gamepad);
 
     /// <summary>Detect if a gamepad button has been pressed once</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -807,7 +807,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Set internal gamepad mappings (SDL_GameControllerDB)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int SetGamepadMappings(sbyte* mappings);
+    public static extern int SetGamepadMappings(byte* mappings);
 
     /// <summary>Set gamepad vibration for both motors (duration in seconds)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -1412,12 +1412,12 @@ public static unsafe partial class Raylib
 
     /// <summary>Load image from file into CPU memory (RAM)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image LoadImage(sbyte* fileName);
+    public static extern Image LoadImage(byte* fileName);
 
     /// <summary>Load image from RAW file data</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Image LoadImageRaw(
-        sbyte* fileName,
+        byte* fileName,
         int width,
         int height,
         PixelFormat format,
@@ -1426,11 +1426,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Load image sequence from file (frames appended to image.data)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image LoadImageAnim(sbyte* fileName, int* frames);
+    public static extern Image LoadImageAnim(byte* fileName, int* frames);
 
     /// <summary>Load image from memory buffer, fileType refers to extension: i.e. "png"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image LoadImageFromMemory(sbyte* fileType, byte* fileData, int dataSize);
+    public static extern Image LoadImageFromMemory(byte* fileType, byte* fileData, int dataSize);
 
     /// <summary>Load image from GPU texture data</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -1450,15 +1450,15 @@ public static unsafe partial class Raylib
 
     /// <summary>Export image data to file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportImage(Image image, sbyte* fileName);
+    public static extern CBool ExportImage(Image image, byte* fileName);
 
     /// <summary>Export image to memory buffer</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern byte* ExportImageToMemory(Image image, sbyte* fileType, int* fileSize);
+    public static extern byte* ExportImageToMemory(Image image, byte* fileType, int* fileSize);
 
     /// <summary>Export image as code file defining an array of bytes</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportImageAsCode(Image image, sbyte* fileName);
+    public static extern CBool ExportImageAsCode(Image image, byte* fileName);
 
 
     // Image generation functions
@@ -1515,7 +1515,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Generate image: grayscale image from text data</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image GenImageText(int width, int height, sbyte* text);
+    public static extern Image GenImageText(int width, int height, byte* text);
 
 
     // Image manipulation functions
@@ -1534,11 +1534,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Create an image from text (default font)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image ImageText(sbyte* text, int fontSize, Color color);
+    public static extern Image ImageText(byte* text, int fontSize, Color color);
 
     /// <summary>Create an image from text (custom sprite font)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Image ImageTextEx(Font font, sbyte* text, float fontSize, float spacing, Color tint);
+    public static extern Image ImageTextEx(Font font, byte* text, float fontSize, float spacing, Color tint);
 
     /// <summary>Convert image data to desired format</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -1771,14 +1771,14 @@ public static unsafe partial class Raylib
 
     /// <summary>Draw text (using default font) within an image (destination)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void ImageDrawText(Image* dst, sbyte* text, int x, int y, int fontSize, Color color);
+    public static extern void ImageDrawText(Image* dst, byte* text, int x, int y, int fontSize, Color color);
 
     /// <summary>Draw text (custom sprite font) within an image (destination)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void ImageDrawTextEx(
         Image* dst,
         Font font,
-        sbyte* text,
+        byte* text,
         Vector2 position,
         float fontSize,
         float spacing,
@@ -1791,7 +1791,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Load texture from file into GPU memory (VRAM)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Texture2D LoadTexture(sbyte* fileName);
+    public static extern Texture2D LoadTexture(byte* fileName);
 
     /// <summary>Load texture from image data</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -1967,14 +1967,14 @@ public static unsafe partial class Raylib
 
     /// <summary>Load font from file into GPU memory (VRAM)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Font LoadFont(sbyte* fileName);
+    public static extern Font LoadFont(byte* fileName);
 
     /// <summary>
     /// Load font from file with extended parameters, use NULL for codepoints and 0 for codepointCount to load
     /// the default character set, font size is provided in pixels height
     /// </summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Font LoadFontEx(sbyte* fileName, int fontSize, int* codepoints, int codepointCount);
+    public static extern Font LoadFontEx(byte* fileName, int fontSize, int* codepoints, int codepointCount);
 
     /// <summary>Load font from Image (XNA style)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -1983,14 +1983,14 @@ public static unsafe partial class Raylib
     /// <summary>Load font from memory buffer, fileType refers to extension: i.e. "ttf"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern Font LoadFontFromMemory(
-        sbyte* fileType,
+        byte* fileType,
         byte* fileData,
         int dataSize,
         int fontSize,
         int* codepoints,
         int codepointCount
     );
-    
+
     public static Font LoadFontFromMemory(
         ReadOnlySpan<byte> fileType,
         ReadOnlySpan<byte> fileData,
@@ -2001,7 +2001,7 @@ public static unsafe partial class Raylib
         fixed (byte* fileDataPtr = fileData)
         fixed (int* codepointsPtr = codepoints)
         {
-            return LoadFontFromMemory((sbyte*)fileTypePtr, fileDataPtr, fileData.Length, fontSize, codepointsPtr, codepoints.Length);
+            return LoadFontFromMemory((byte*)fileTypePtr, fileDataPtr, fileData.Length, fontSize, codepointsPtr, codepoints.Length);
         }
     }
 
@@ -2041,7 +2041,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Export font as code file, returns true on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportFontAsCode(Font font, sbyte* fileName);
+    public static extern CBool ExportFontAsCode(Font font, byte* fileName);
 
 
     // Text drawing functions
@@ -2052,19 +2052,19 @@ public static unsafe partial class Raylib
 
     /// <summary>Draw text (using default font)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    private static extern void DrawText(sbyte* text, int posX, int posY, int fontSize, Color color);
+    private static extern void DrawText(byte* text, int posX, int posY, int fontSize, Color color);
 
     /// <summary>Draw text using font and additional parameters</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void DrawTextEx(
         Font font,
-        sbyte* text,
+        byte* text,
         Vector2 position,
         float fontSize,
         float spacing,
         Color tint
     );
-    
+
     public static void DrawTextEx(Font font,
         ReadOnlySpan<byte> text,
         Vector2 position,
@@ -2074,7 +2074,7 @@ public static unsafe partial class Raylib
     {
         fixed (byte* textPtr = text)
         {
-            DrawTextEx(font, (sbyte*)textPtr, position, fontSize, spacing, tint);
+            DrawTextEx(font, (byte*)textPtr, position, fontSize, spacing, tint);
         }
     }
 
@@ -2082,7 +2082,7 @@ public static unsafe partial class Raylib
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
     public static extern void DrawTextPro(
         Font font,
-        sbyte* text,
+        byte* text,
         Vector2 position,
         Vector2 origin,
         float rotation,
@@ -2121,11 +2121,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Measure string width for default font</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int MeasureText(sbyte* text, int fontSize);
+    public static extern int MeasureText(byte* text, int fontSize);
 
     /// <summary>Measure string size for Font</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Vector2 MeasureTextEx(Font font, sbyte* text, float fontSize, float spacing);
+    public static extern Vector2 MeasureTextEx(Font font, byte* text, float fontSize, float spacing);
 
     /// <summary>
     /// Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
@@ -2150,15 +2150,15 @@ public static unsafe partial class Raylib
 
     /// <summary>Load UTF-8 text encoded from codepoints array</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* LoadUTF8(int* codepoints, int length);
+    public static extern byte* LoadUTF8(int* codepoints, int length);
 
     /// <summary>Unload UTF-8 text encoded from codepoints array</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void UnloadUTF8(sbyte* text);
+    public static extern void UnloadUTF8(byte* text);
 
     /// <summary>Load all codepoints from a UTF-8 text string, codepoints count returned by parameter</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int* LoadCodepoints(sbyte* text, int* count);
+    public static extern int* LoadCodepoints(byte* text, int* count);
 
     /// <summary>Unload codepoints data from memory</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2166,23 +2166,23 @@ public static unsafe partial class Raylib
 
     /// <summary>Get total number of codepoints in a UTF8 encoded string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetCodepointCount(sbyte* text);
+    public static extern int GetCodepointCount(byte* text);
 
     /// <summary>Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetCodepoint(sbyte* text, int* codepointSize);
+    public static extern int GetCodepoint(byte* text, int* codepointSize);
 
     /// <summary>Get next codepoint in a UTF-8 encoded string; 0x3f('?') is returned on failure</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetCodepointNext(sbyte* text, int* codepointSize);
+    public static extern int GetCodepointNext(byte* text, int* codepointSize);
 
     /// <summary>Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int GetCodepointPrevious(sbyte* text, int* codepointSize);
+    public static extern int GetCodepointPrevious(byte* text, int* codepointSize);
 
     /// <summary>Encode one codepoint into UTF-8 byte array (array length returned as parameter)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* CodepointToUTF8(int codepoint, int* utf8Size);
+    public static extern byte* CodepointToUTF8(int codepoint, int* utf8Size);
 
 
     // Text strings management functions (no UTF-8 strings, only byte chars)
@@ -2190,75 +2190,75 @@ public static unsafe partial class Raylib
 
     /// <summary>Copy one string to another, returns bytes copied</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int TextCopy(sbyte* dst, sbyte* src);
+    public static extern int TextCopy(byte* dst, byte* src);
 
     /// <summary>Check if two text string are equal</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool TextIsEqual(sbyte* text1, sbyte* text2);
+    public static extern CBool TextIsEqual(byte* text1, byte* text2);
 
     /// <summary>Get text length, checks for '\0' ending</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern uint TextLength(sbyte* text);
+    public static extern uint TextLength(byte* text);
 
     /// <summary>Text formatting with variables (sprintf style)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextFormat(sbyte* text);
+    public static extern byte* TextFormat(byte* text);
 
     /// <summary>Get a piece of a text string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextSubtext(sbyte* text, int position, int length);
+    public static extern byte* TextSubtext(byte* text, int position, int length);
 
     /// <summary>Replace text string (WARNING: memory must be freed!)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextReplace(sbyte* text, sbyte* replace, sbyte* by);
+    public static extern byte* TextReplace(byte* text, byte* replace, byte* by);
 
     /// <summary>Insert text in a position (WARNING: memory must be freed!)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextInsert(sbyte* text, sbyte* insert, int position);
+    public static extern byte* TextInsert(byte* text, byte* insert, int position);
 
     /// <summary>Join text strings with delimiter</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextJoin(sbyte** textList, int count, sbyte* delimiter);
+    public static extern byte* TextJoin(byte** textList, int count, byte* delimiter);
 
     /// <summary>Split text into multiple strings</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte** TextSplit(sbyte* text, char delimiter, int* count);
+    public static extern byte** TextSplit(byte* text, char delimiter, int* count);
 
     /// <summary>Append text at specific position and move cursor!</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void TextAppend(sbyte* text, sbyte* append, int* position);
+    public static extern void TextAppend(byte* text, byte* append, int* position);
 
     /// <summary>Find first text occurrence within a string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int TextFindIndex(sbyte* text, sbyte* find);
+    public static extern int TextFindIndex(byte* text, byte* find);
 
     /// <summary>Get upper case version of provided string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextToUpper(sbyte* text);
+    public static extern byte* TextToUpper(byte* text);
 
     /// <summary>Get lower case version of provided string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextToLower(sbyte* text);
+    public static extern byte* TextToLower(byte* text);
 
     /// <summary>Get Pascal case notation version of provided string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextToPascal(sbyte* text);
+    public static extern byte* TextToPascal(byte* text);
 
     /// <summary>Get Snake case notation version of provided string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextToSnake(sbyte* text);
+    public static extern byte* TextToSnake(byte* text);
 
     /// <summary>Get Camel case notation version of provided string</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern sbyte* TextToCamel(sbyte* text);
+    public static extern byte* TextToCamel(byte* text);
 
     /// <summary>Get integer value from text (negative values not supported)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int TextToInteger(sbyte* text);
+    public static extern int TextToInteger(byte* text);
 
     /// <summary>Get float value from text (negative values not supported)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern float TextToFloat(sbyte* text);
+    public static extern float TextToFloat(byte* text);
 
     //------------------------------------------------------------------------------------
     // Basic 3d Shapes Drawing Functions (Module: models)
@@ -2407,7 +2407,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Load model from files (meshes and materials)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Model LoadModel(sbyte* fileName);
+    public static extern Model LoadModel(byte* fileName);
 
     /// <summary>Load model from generated mesh (default material)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2545,11 +2545,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Export mesh data to file, returns true on success</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportMesh(Mesh mesh, sbyte* fileName);
+    public static extern CBool ExportMesh(Mesh mesh, byte* fileName);
 
     /// <summary>Export mesh as code file (.h) defining multiple arrays of vertex attributes</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportMeshAsCode(Mesh mesh, sbyte* fileName);
+    public static extern CBool ExportMeshAsCode(Mesh mesh, byte* fileName);
 
     // Mesh generation functions
 
@@ -2603,13 +2603,13 @@ public static unsafe partial class Raylib
     //TODO: safe Helper method
     /// <summary>Load materials from model file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Material* LoadMaterials(sbyte* fileName, int* materialCount);
+    public static extern Material* LoadMaterials(byte* fileName, int* materialCount);
 
     public static Material* LoadMaterials(string fileName, ref int materialCount)
     {
 
         int count;
-        sbyte* nativeFileName = (sbyte*)Marshal.StringToHGlobalAnsi(fileName).ToPointer();
+        byte* nativeFileName = (byte*)Marshal.StringToHGlobalAnsi(fileName).ToPointer();
         Material* materials = LoadMaterials(nativeFileName, &count);
         Marshal.FreeHGlobal((IntPtr)nativeFileName);
 
@@ -2646,7 +2646,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Load model animations from file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern ModelAnimation* LoadModelAnimations(sbyte* fileName, int* animCount);
+    public static extern ModelAnimation* LoadModelAnimations(byte* fileName, int* animCount);
 
     /// <summary>Update model animation pose (CPU)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2739,11 +2739,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Load wave data from file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Wave LoadWave(sbyte* fileName);
+    public static extern Wave LoadWave(byte* fileName);
 
     /// <summary>Load wave from memory buffer, fileType refers to extension: i.e. "wav"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Wave LoadWaveFromMemory(sbyte* fileType, byte* fileData, int dataSize);
+    public static extern Wave LoadWaveFromMemory(byte* fileType, byte* fileData, int dataSize);
 
     /// <summary>Checks if wave data is valid (data loaded and parameters)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2751,7 +2751,7 @@ public static unsafe partial class Raylib
 
     /// <summary>Load sound from file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Sound LoadSound(sbyte* fileName);
+    public static extern Sound LoadSound(byte* fileName);
 
     /// <summary>Load sound from wave data</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
@@ -2783,11 +2783,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Export wave data to file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportWave(Wave wave, sbyte* fileName);
+    public static extern CBool ExportWave(Wave wave, byte* fileName);
 
     /// <summary>Export wave sample data to code (.h)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern CBool ExportWaveAsCode(Wave wave, sbyte* fileName);
+    public static extern CBool ExportWaveAsCode(Wave wave, byte* fileName);
 
 
     // Wave/Sound management functions
@@ -2852,11 +2852,11 @@ public static unsafe partial class Raylib
 
     /// <summary>Load music stream from file</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Music LoadMusicStream(sbyte* fileName);
+    public static extern Music LoadMusicStream(byte* fileName);
 
     /// <summary>Load music stream from memory buffer, fileType refers to extension: i.e. ".wav"</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern Music LoadMusicStreamFromMemory(sbyte* fileType, byte* data, int dataSize);
+    public static extern Music LoadMusicStreamFromMemory(byte* fileType, byte* data, int dataSize);
 
     /// <summary>Checks if a music stream is valid (context and buffers initialized)</summary>
     [DllImport(NativeLibName, CallingConvention = CallingConvention.Cdecl)]

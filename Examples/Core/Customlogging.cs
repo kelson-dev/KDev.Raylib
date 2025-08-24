@@ -20,7 +20,7 @@ namespace Examples.Core;
 public unsafe class CustomLogging
 {
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-    private static void LogCustom(int logLevel, sbyte* text, sbyte* args)
+    private static void LogCustom(int logLevel, byte* text, byte* args)
     {
         var message = Logging.GetLogMessage(new IntPtr(text), new IntPtr(args));
 
